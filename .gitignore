@@ -229,3 +229,5 @@ data/*.csv
 __pycache__/
 
 .vscode/
+
+respaldos/
