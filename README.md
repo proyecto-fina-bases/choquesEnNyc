@@ -1454,3 +1454,62 @@ utilizando el archivo CSV y el entorno de Python existentes.
 
 Por tanto, no constituye una verificación integral
 desde un repositorio recién clonado en otra computadora.
+## 24. Instalación con el conjunto de datos original
+
+Para garantizar la reproducción exacta de los resultados,
+el repositorio incluye una copia comprimida del conjunto
+de datos utilizado durante el desarrollo.
+
+Fuente: NYC Open Data - Motor Vehicle Collisions - Crashes.
+
+https://data.cityofnewyork.us/d/h9gi-nx95
+
+Condiciones de uso:
+
+https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje/
+
+### 24.1. Clonar el repositorio
+
+```bash
+git clone https://github.com/proyecto-fina-bases/choquesEnNyc.git
+cd choquesEnNyc
+```
+
+Si se utiliza GitHub Codespaces directamente desde
+el repositorio, no es necesario ejecutar este paso.
+
+### 24.2. Recuperar el conjunto de datos original
+
+```bash
+gzip -dk data/choques_2024.csv.gz
+```
+
+### 24.3. Verificar la integridad del archivo
+
+```bash
+sha256sum -c docs/dataset_sha256.txt
+```
+
+El resultado esperado es:
+
+```text
+data/choques_2024.csv: OK
+```
+
+El archivo contiene los 91317 registros de accidentes
+utilizados en el proyecto.
+
+Se recomienda utilizar esta copia para reproducir
+exactamente los resultados documentados.
+
+### 24.4. Continuar la instalación
+
+Seguir las instrucciones de la sección 14, omitiendo
+el paso 2 de descarga de datos, puesto que el archivo
+CSV ya fue recuperado.
+
+La descarga directa desde NYC Open Data se conserva
+como método alternativo para obtener datos actualizados.
+
+La copia comprimida permite reproducir los resultados
+sin depender de modificaciones posteriores de la fuente.
