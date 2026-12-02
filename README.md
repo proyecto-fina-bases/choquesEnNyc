@@ -868,3 +868,421 @@ y del cumplimiento de las restricciones evaluadas.
 
 - Mermaid Documentation.
   https://mermaid.js.org/
+
+# 19. Información complementaria del conjunto de datos
+
+## 19.1. Procedencia y actualización
+
+El conjunto de datos Motor Vehicle Collisions - Crashes
+es proporcionado por el Departamento de Policía de
+Nueva York (NYPD) a través de NYC Open Data.
+
+De acuerdo con los metadatos oficiales, la frecuencia
+de actualización es diaria y automatizada.
+
+Cada registro representa un accidente vehicular
+reportado a las autoridades.
+
+Para este proyecto se realizó una extracción delimitada
+al periodo comprendido entre el 1 de enero y el
+31 de diciembre de 2024.
+
+Fuente oficial:
+https://data.cityofnewyork.us/d/h9gi-nx95
+
+## 19.2. Clasificación de los atributos originales
+
+Los 29 atributos originales se clasificaron de acuerdo
+con su naturaleza semántica, independientemente del
+tipo de almacenamiento utilizado en el archivo CSV.
+
+| Variable | Clasificación | Cantidad |
+|---|---|---:|
+| collision_id | Identificador nominal | 1 |
+| crash_date | Temporal | 1 |
+| crash_time | Temporal | 1 |
+| borough | Cualitativa nominal | 1 |
+| zip_code | Cualitativa nominal | 1 |
+| latitude | Cuantitativa continua | 1 |
+| longitude | Cuantitativa continua | 1 |
+| location | Representación geográfica textual | 1 |
+| on_street_name | Texto descriptivo | 1 |
+| off_street_name | Texto descriptivo | 1 |
+| cross_street_name | Texto descriptivo | 1 |
+| number_of_persons_injured | Cuantitativa discreta | 1 |
+| number_of_persons_killed | Cuantitativa discreta | 1 |
+| number_of_pedestrians_injured | Cuantitativa discreta | 1 |
+| number_of_pedestrians_killed | Cuantitativa discreta | 1 |
+| number_of_cyclist_injured | Cuantitativa discreta | 1 |
+| number_of_cyclist_killed | Cuantitativa discreta | 1 |
+| number_of_motorist_injured | Cuantitativa discreta | 1 |
+| number_of_motorist_killed | Cuantitativa discreta | 1 |
+| contributing_factor_vehicle_1 a 5 | Cualitativa nominal | 5 |
+| Columnas de tipo de vehículo 1 a 5 | Cualitativa nominal | 5 |
+| Total | | 29 |
+
+El código postal no se considera una variable
+cuantitativa, puesto que sus operaciones aritméticas
+no tienen una interpretación significativa.
+
+De manera análoga, collision_id representa un
+identificador y no una magnitud numérica.
+
+## 19.3. Resultados específicos del análisis exploratorio
+
+| Indicador | Resultado |
+|---|---:|
+| Registros | 91,317 |
+| Atributos | 29 |
+| Identificadores únicos | 91,317 |
+| Registros duplicados | 0 |
+| Identificadores nulos | 0 |
+| Fechas distintas | 366 |
+| Horas distintas | 1,440 |
+| Códigos postales distintos | 206 |
+| Distritos distintos | 5 |
+| Registros con coordenadas antes de limpiar | 84,226 |
+| Registros sin coordenadas antes de limpiar | 7,091 |
+| Categorías originales del primer vehículo | 400 |
+| Factores distintos del primer vehículo | 56 |
+| Máximo de lesionados por accidente | 17 |
+| Promedio de lesionados por accidente | 0.5917 |
+
+La unicidad y completitud de collision_id respaldan
+su elección como identificador del accidente.
+
+Los 366 valores distintos de fecha confirman que
+la extracción contiene registros de todos los días
+del año 2024.
+
+### Valores faltantes
+
+| Atributo | Valores faltantes | Porcentaje |
+|---|---:|---:|
+| vehicle_type_code_5 | 90,658 | 99.28 % |
+| vehicle_type_code_4 | 89,262 | 97.75 % |
+| vehicle_type_code_3 | 83,757 | 91.72 % |
+| off_street_name | 65,429 | 71.65 % |
+| cross_street_name | 44,160 | 48.36 % |
+| vehicle_type_code2 | 30,898 | 33.84 % |
+| zip_code | 26,100 | 28.58 % |
+| borough | 26,056 | 28.53 % |
+| latitude | 7,091 | 7.77 % |
+| longitude | 7,091 | 7.77 % |
+| vehicle_type_code1 | 1,574 | 1.72 % |
+
+Los valores faltantes en las posiciones vehiculares
+superiores no representan necesariamente errores,
+puesto que muchos accidentes tienen menos de cinco
+vehículos registrados.
+
+Por ello, no se eliminaron registros únicamente por
+presentar valores nulos.
+
+### Problemas de calidad identificados
+
+- Existencia de 528 pares de coordenadas iguales a cero.
+- Categorías vehiculares con diferencias de capitalización.
+- Abreviaturas y variantes textuales.
+- Información geográfica redundante.
+- Grupos repetidos de atributos vehiculares.
+- Discrepancias en los totales de víctimas.
+- Posiciones vehiculares con información parcial.
+
+Por ejemplo, se identificaron variantes como:
+
+| Variantes originales | Categoría estandarizada |
+|---|---|
+| Fire truck, FIRE TRUCK, Fire Truck | FIRE TRUCK |
+| School Bus, SCHOOL BUS, School bus | SCHOOL BUS |
+| Ambulance, AMBULANCE, ambulance | AMBULANCE |
+| Tow Truck, TOW TRUCK, Tow truck | TOW TRUCK |
+
+El proceso de estandarización redujo las categorías
+distintas del primer vehículo de 400 a 312,
+una reducción del 22 %.
+
+No se realizaron fusiones semánticas ambiguas cuando
+no existía evidencia suficiente para determinar
+que dos categorías representaban el mismo concepto.
+
+## 19.4. Consideraciones éticas y posibles sesgos
+
+Aunque los datos son públicos, su utilización debe
+considerar las limitaciones de representatividad
+y calidad de la fuente.
+
+### Sesgo de registro
+
+El conjunto contiene accidentes reportados a las
+autoridades. Los accidentes no reportados quedan
+fuera del análisis.
+
+Por ello, las frecuencias observadas no representan
+necesariamente la totalidad de accidentes ocurridos.
+
+### Sesgo geográfico
+
+El 28.53 % de los accidentes no tiene un distrito
+registrado.
+
+La ausencia de información geográfica podría no
+distribuirse uniformemente entre los accidentes.
+
+Las comparaciones entre distritos deben interpretarse
+considerando esta limitación.
+
+### Sesgo de clasificación
+
+Los tipos vehiculares y factores contribuyentes
+dependen de la información recopilada durante
+el registro del accidente.
+
+Las abreviaturas, errores textuales y diferencias
+de clasificación pueden afectar los resultados
+de las consultas.
+
+### Asociación y causalidad
+
+Los factores contribuyentes registrados permiten
+estudiar asociaciones estadísticas.
+
+Sin embargo, no constituyen por sí mismos una
+demostración de causalidad ni permiten atribuir
+responsabilidad legal a los involucrados.
+
+### Exposición al tránsito
+
+El conjunto no contiene mediciones suficientes
+del número de vehículos en circulación, kilómetros
+recorridos o volumen de tránsito.
+
+Por tanto, una mayor frecuencia de accidentes no
+implica necesariamente un mayor riesgo individual.
+
+### Privacidad y uso responsable
+
+El proyecto no busca identificar a las personas
+involucradas ni vincular los accidentes con
+información personal externa.
+
+Los resultados se presentan principalmente de
+forma agregada.
+
+### Conservación de información
+
+Se conservaron las discrepancias originales entre
+las cantidades de víctimas para evitar introducir
+correcciones arbitrarias.
+
+Las decisiones de limpieza y transformación se
+documentaron mediante scripts SQL reproducibles.
+
+# 20. Descripción de los scripts SQL
+
+| Script | Descripción |
+|---|---|
+| 01_staging.sql | Crea el esquema y la tabla de preparación para recibir los datos originales. |
+| 02_carga_inicial.sql | Importa el archivo CSV mediante COPY y verifica la cantidad de registros. |
+| 03_analisis_exploratorio.sql | Analiza cardinalidades, distribuciones, valores faltantes, duplicados y estadísticas descriptivas. |
+| 04_diagnostico.sql | Examina identificadores, coordenadas, inconsistencias de víctimas y grupos vehiculares. |
+| 05_limpieza.sql | Convierte tipos de datos, estandariza categorías y corrige representaciones inválidas. |
+| 06_transformacion_vehiculos.sql | Convierte los grupos repetidos de atributos vehiculares en filas. |
+| 07_esquema_normalizado.sql | Crea las seis entidades definitivas, restricciones e índices. |
+| 08_carga_normalizada.sql | Transfiere la información limpia al esquema normalizado. |
+| 09_validacion_normalizacion.sql | Reconstruye y compara la información mediante vistas y EXCEPT ALL. |
+| 10_consultas_avanzadas.sql | Ejecuta las consultas analíticas sobre el esquema definitivo. |
+
+La limpieza, transformación, normalización y análisis
+de los datos se realizaron mediante SQL.
+
+Python se utilizó para implementar la API REST,
+automatizar las pruebas y generar visualizaciones.
+
+# 21. Dependencias funcionales y multivaluadas
+
+Las principales dependencias funcionales del modelo
+definitivo son:
+
+- distrito_id → nombre_distrito
+- nombre_distrito → distrito_id
+- tipo_id → nombre_tipo
+- nombre_tipo → tipo_id
+- factor_id → nombre_factor
+- nombre_factor → factor_id
+- ubicacion_id → atributos_geograficos
+- collision_id → fecha, hora, ubicacion_id, victimas
+- (collision_id, posicion) → tipo_id, factor_id
+
+La separación de accidentes y posiciones vehiculares
+elimina dependencias parciales presentes en una
+relación intermedia que combina ambas entidades.
+
+La separación de los catálogos evita almacenar
+repetidamente las descripciones de distritos,
+tipos vehiculares y factores contribuyentes.
+
+Bajo las dependencias funcionales identificadas,
+los determinantes de las dependencias no triviales
+son superllaves en sus relaciones correspondientes.
+
+Respecto de las dependencias multivaluadas, los
+tipos vehiculares y los factores contribuyentes
+no se consideran conjuntos independientes
+para un mismo accidente.
+
+La posición vehicular conserva la asociación entre
+cada tipo registrado y su factor correspondiente.
+
+No se identificaron dependencias multivaluadas
+no triviales adicionales que requieran una
+descomposición independiente.
+
+Por tanto, bajo las reglas semánticas consideradas,
+el modelo satisface BCNF y 4NF.
+
+La demostración detallada y los supuestos del
+modelo se encuentran en:
+
+[Documento de normalización](docs/normalizacion.md)
+
+# 22. Principales hallazgos cuantitativos
+
+## 22.1. Frecuencia mensual
+
+Mayo presentó la mayor cantidad de accidentes,
+con 8,196 registros.
+
+Febrero presentó la menor cantidad, con 6,841.
+
+La diferencia entre ambos meses fue de 1,355 accidentes.
+
+Las comparaciones mensuales deben considerar la
+diferente duración de los meses.
+
+## 22.2. Distribución horaria
+
+| Intervalo horario | Accidentes | Porcentaje |
+|---|---:|---:|
+| 16:00-16:59 | 5,680 | 6.22 % |
+| 17:00-17:59 | 5,645 | 6.18 % |
+| 14:00-14:59 | 5,259 | 5.76 % |
+| 15:00-15:59 | 5,257 | 5.76 % |
+| 03:00-03:59 | 1,579 | 1.73 % |
+
+La mayor frecuencia se observó entre las 16:00
+y las 16:59 horas.
+
+La menor frecuencia se observó entre las 03:00
+y las 03:59 horas.
+
+## 22.3. Distribución semanal
+
+| Día | Accidentes | Promedio diario |
+|---|---:|---:|
+| Lunes | 13,120 | 247.55 |
+| Martes | 13,270 | 250.38 |
+| Miércoles | 12,925 | 248.56 |
+| Jueves | 13,135 | 252.60 |
+| Viernes | 14,064 | 270.46 |
+| Sábado | 12,665 | 243.56 |
+| Domingo | 12,138 | 233.42 |
+
+El viernes presentó el mayor promedio diario,
+mientras que el domingo presentó el menor.
+
+## 22.4. Distribución geográfica
+
+| Distrito | Accidentes |
+|---|---:|
+| Sin distrito registrado | 26,056 |
+| Brooklyn | 22,792 |
+| Queens | 17,820 |
+| Manhattan | 11,912 |
+| Bronx | 10,039 |
+| Staten Island | 2,698 |
+
+Brooklyn presentó la mayor frecuencia entre los
+accidentes cuyo distrito fue identificado.
+
+## 22.5. Factores contribuyentes
+
+| Factor | Accidentes distintos | Porcentaje |
+|---|---:|---:|
+| Distracción del conductor | 23,676 | 25.93 % |
+| No ceder el paso | 6,690 | 7.33 % |
+| Seguir demasiado cerca | 6,213 | 6.80 % |
+| Uso incorrecto del carril o adelantamiento | 4,189 | 4.59 % |
+| Velocidad insegura | 3,928 | 4.30 % |
+
+La distracción del conductor fue el factor específico
+registrado con mayor frecuencia.
+
+Un accidente puede tener varios factores asociados,
+por lo que estos porcentajes no constituyen
+categorías mutuamente excluyentes.
+
+## 22.6. Gravedad y categorías vehiculares
+
+| Tipo | Accidentes | Porcentaje con víctimas |
+|---|---:|---:|
+| E-SCOOTER | 1,453 | 86.65 % |
+| BIKE | 5,501 | 85.33 % |
+| E-BIKE | 1,736 | 83.70 % |
+| MOTORCYCLE | 1,889 | 74.06 % |
+| SEDAN | 53,066 | 40.88 % |
+
+Los accidentes registrados que involucran ciertos
+vehículos de dos ruedas presentan una elevada
+proporción de accidentes con víctimas.
+
+Estos porcentajes corresponden exclusivamente
+a accidentes registrados que incluyen cada
+categoría vehicular.
+
+No representan probabilidades de sufrir accidentes
+entre todos los usuarios de dichos vehículos.
+
+## 22.7. Posiciones vehiculares y gravedad
+
+| Posiciones registradas | Promedio de lesionados |
+|---:|---:|
+| 0 | 0.8716 |
+| 1 | 0.5908 |
+| 2 | 0.5450 |
+| 3 | 0.8721 |
+| 4 | 0.9927 |
+| 5 | 1.2932 |
+
+Entre los accidentes con dos a cinco posiciones
+vehiculares registradas, el promedio de lesionados
+aumenta conforme aumenta el número de posiciones.
+
+Este resultado describe una asociación observada
+y no demuestra una relación causal.
+
+Los accidentes con cero posiciones registradas
+constituyen una categoría con información vehicular
+ausente.
+
+## 22.8. Conclusión del análisis
+
+Los resultados permiten identificar patrones
+temporales, geográficos y vehiculares dentro
+de los accidentes reportados en Nueva York
+durante 2024.
+
+La estructura normalizada permite obtener estos
+resultados mediante consultas reproducibles,
+evitando duplicaciones incorrectas derivadas
+de las relaciones uno a muchos.
+
+Las limitaciones de la fuente impiden interpretar
+las frecuencias como medidas directas de riesgo
+o establecer conclusiones causales.
+
+Los resultados completos se encuentran en:
+
+[Análisis exploratorio](docs/resultados_exploratorios.txt)
+
+[Consultas avanzadas](docs/resultados_consultas.txt)
