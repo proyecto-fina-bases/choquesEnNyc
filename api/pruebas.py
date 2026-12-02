@@ -1,10 +1,11 @@
 import json
 import uuid
+import os
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
 
-BASE_URL = "http://127.0.0.1:8000"
+BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000")
 
 TABLAS = [
     "distritos",

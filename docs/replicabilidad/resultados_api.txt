@@ -1,0 +1,61 @@
+=======================================================
+PRUEBAS AUTOMATICAS - API ACCIDENTES NYC
+=======================================================
+[OK] Conexion con PostgreSQL
+[OK] distritos: READ listado y paginacion
+[OK] ubicaciones: READ listado y paginacion
+[OK] accidentes: READ listado y paginacion
+[OK] tipos_vehiculo: READ listado y paginacion
+[OK] factores_contribuyentes: READ listado y paginacion
+[OK] vehiculos_involucrados: READ listado y paginacion
+[OK] distritos: CREATE
+[OK] distritos: READ individual
+[OK] distritos: UPDATE
+[OK] tipos_vehiculo: CREATE
+[OK] tipos_vehiculo: READ individual
+[OK] tipos_vehiculo: UPDATE
+[OK] factores_contribuyentes: CREATE
+[OK] factores_contribuyentes: READ individual
+[OK] factores_contribuyentes: UPDATE
+[OK] ubicaciones: CREATE
+[OK] ubicaciones: READ individual
+[OK] ubicaciones: UPDATE
+[OK] accidentes: CREATE
+[OK] accidentes: READ individual
+[OK] accidentes: UPDATE
+[OK] vehiculos_involucrados: CREATE
+[OK] vehiculos_involucrados: READ individual
+[OK] vehiculos_involucrados: UPDATE
+[OK] Restriccion UNIQUE
+[OK] Restriccion FOREIGN KEY
+[OK] Restriccion CHECK
+
+ELIMINACION DE REGISTROS DE PRUEBA
+
+[OK] vehiculos_involucrados: DELETE
+[OK] vehiculos_involucrados: Registro eliminado
+[OK] accidentes: DELETE
+[OK] accidentes: Registro eliminado
+[OK] ubicaciones: DELETE
+[OK] ubicaciones: Registro eliminado
+[OK] factores_contribuyentes: DELETE
+[OK] factores_contribuyentes: Registro eliminado
+[OK] tipos_vehiculo: DELETE
+[OK] tipos_vehiculo: Registro eliminado
+[OK] distritos: DELETE
+[OK] distritos: Registro eliminado
+
+VERIFICACION FINAL
+
+[OK] distritos: Se conservan 5 registros
+[OK] ubicaciones: Se conservan 63072 registros
+[OK] accidentes: Se conservan 91317 registros
+[OK] tipos_vehiculo: Se conservan 482 registros
+[OK] factores_contribuyentes: Se conservan 56 registros
+[OK] vehiculos_involucrados: Se conservan 172165 registros
+
+=======================================================
+Pruebas exitosas: 46
+Pruebas fallidas: 0
+Total de pruebas: 46
+=======================================================

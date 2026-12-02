@@ -1,0 +1,668 @@
+ total_registros 
+-----------------
+           91317
+(1 row)
+
+ total_atributos 
+-----------------
+              29
+(1 row)
+
+           atributo            | total_registros | valores_distintos | valores_no_nulos | todos_unicos 
+-------------------------------+-----------------+-------------------+------------------+--------------
+ collision_id                  |           91317 |             91317 |            91317 | t
+ location                      |           91317 |             49737 |            84226 | f
+ latitude                      |           91317 |             34874 |            84226 | f
+ longitude                     |           91317 |             28121 |            84226 | f
+ off_street_name               |           91317 |             23445 |            25888 | f
+ cross_street_name             |           91317 |              6934 |            47157 | f
+ on_street_name                |           91317 |              6033 |            65429 | f
+ crash_time                    |           91317 |              1440 |            91317 | f
+ vehicle_type_code2            |           91317 |               420 |            60419 | f
+ vehicle_type_code1            |           91317 |               400 |            89743 | f
+ crash_date                    |           91317 |               366 |            91317 | f
+ zip_code                      |           91317 |               206 |            65217 | f
+ vehicle_type_code_3           |           91317 |                69 |             7560 | f
+ contributing_factor_vehicle_1 |           91317 |                56 |            90670 | f
+ contributing_factor_vehicle_2 |           91317 |                53 |            69484 | f
+ vehicle_type_code_4           |           91317 |                32 |             2055 | f
+ contributing_factor_vehicle_3 |           91317 |                29 |             8142 | f
+ vehicle_type_code_5           |           91317 |                20 |              659 | f
+ contributing_factor_vehicle_4 |           91317 |                19 |             2184 | f
+ number_of_motorist_injured    |           91317 |                15 |            91317 | f
+ number_of_persons_injured     |           91317 |                15 |            91317 | f
+ contributing_factor_vehicle_5 |           91317 |                 9 |              684 | f
+ number_of_pedestrians_injured |           91317 |                 7 |            91317 | f
+ borough                       |           91317 |                 5 |            65261 | f
+ number_of_persons_killed      |           91317 |                 5 |            91317 | f
+ number_of_motorist_killed     |           91317 |                 4 |            91317 | f
+ number_of_cyclist_injured     |           91317 |                 4 |            91317 | f
+ number_of_pedestrians_killed  |           91317 |                 3 |            91317 | f
+ number_of_cyclist_killed      |           91317 |                 2 |            91317 | f
+(29 rows)
+
+ fecha_minima | fecha_maxima 
+--------------+--------------
+ 2024-01-01   | 2024-12-31
+(1 row)
+
+           atributo            |  minimo   |  maximo   | promedio 
+-------------------------------+-----------+-----------+----------
+ latitude                      |         0 | 40.912468 |  40.4655
+ longitude                     | -74.25393 |         0 | -73.4565
+ number_of_cyclist_injured     |         0 |         3 |   0.0564
+ number_of_cyclist_killed      |         0 |         1 |   0.0002
+ number_of_motorist_injured    |         0 |        17 |   0.4099
+ number_of_motorist_killed     |         0 |         5 |   0.0012
+ number_of_pedestrians_injured |         0 |         7 |   0.1053
+ number_of_pedestrians_killed  |         0 |         4 |   0.0014
+ number_of_persons_injured     |         0 |        17 |   0.5917
+ number_of_persons_killed      |         0 |         5 |   0.0029
+(10 rows)
+
+ collision_id | repeticiones 
+--------------+--------------
+(0 rows)
+
+ registros_duplicados 
+----------------------
+                    0
+(1 row)
+
+    borough    | total_accidentes 
+---------------+------------------
+               |            26056
+ BROOKLYN      |            22792
+ QUEENS        |            17820
+ MANHATTAN     |            11912
+ BRONX         |            10039
+ STATEN ISLAND |             2698
+(6 rows)
+
+           vehicle_type_code1           | frecuencia 
+----------------------------------------+------------
+ Sedan                                  |      41026
+ Station Wagon/Sport Utility Vehicle    |      31393
+ Taxi                                   |       2636
+ Pick-up Truck                          |       2221
+ Bike                                   |       1819
+ Bus                                    |       1761
+                                        |       1574
+ Box Truck                              |       1414
+ Motorcycle                             |        950
+ Moped                                  |        808
+ E-Bike                                 |        660
+ Tractor Truck Diesel                   |        600
+ E-Scooter                              |        523
+ Van                                    |        515
+ Ambulance                              |        471
+ Dump                                   |        323
+ Convertible                            |        256
+ PK                                     |        240
+ Garbage or Refuse                      |        206
+ Flat Bed                               |        162
+ Carry All                              |        113
+ Motorscooter                           |        108
+ Tow Truck / Wrecker                    |        101
+ subn                                   |         91
+ Tractor Truck Gasoline                 |         89
+ Chassis Cab                            |         78
+ AMBULANCE                              |         75
+ Motorbike                              |         71
+ Tanker                                 |         54
+ LIMO                                   |         54
+ Flat Rack                              |         49
+ MOPED                                  |         46
+ 3-Door                                 |         32
+ Concrete Mixer                         |         23
+ Lift Boom                              |         19
+ Multi-Wheeled Vehicle                  |         19
+ Stake or Rack                          |         17
+ Armored Truck                          |         17
+ van                                    |         16
+ TRAILER                                |         16
+ Pedicab                                |         15
+ School Bus                             |         15
+ 4 dr sedan                             |         13
+ TOW TRUCK                              |         12
+ SCHOOL BUS                             |         10
+ TRUCK                                  |         10
+ School bus                             |          9
+ Fire truck                             |          9
+ Snow Plow                              |          9
+ Refrigerated Van                       |          8
+ Beverage Truck                         |          8
+ Fire Truck                             |          8
+ FIRE TRUCK                             |          8
+ FDNY FIRE                              |          8
+ Open Body                              |          7
+ Pallet                                 |          7
+ Scooter                                |          7
+ FDNY AMBUL                             |          7
+ Truck                                  |          6
+ Commercial                             |          6
+ FDNY TRUCK                             |          6
+ FDNY                                   |          6
+ Trailer                                |          6
+ GOLF CART                              |          5
+ c1                                     |          5
+ PICK UP                                |          5
+ Tow Truck                              |          4
+ PAS                                    |          4
+ FIRETRUCK                              |          4
+ moped                                  |          4
+ pick                                   |          4
+ COMMERCIAL                             |          4
+ F550                                   |          4
+ Pickup with mounted Camper             |          4
+ FDNY EMS                               |          4
+ Motorized Home                         |          4
+ ROAD SWEEP                             |          4
+ MTA BUS                                |          4
+ VAN TRUCK                              |          4
+ RV                                     |          3
+ FORD TRANS                             |          3
+ Pick up tr                             |          3
+ FORKLIFT                               |          3
+ Minibike                               |          3
+ d1                                     |          3
+ TRACTOR TR                             |          3
+ Lunch Wagon                            |          3
+ PICK UP TR                             |          3
+ Passenger                              |          3
+ SUV                                    |          3
+ SCOOTER                                |          3
+ Enclosed Body - Nonremovable Enclosure |          3
+ AMBU                                   |          3
+ BOX TRUCK                              |          3
+ AMB                                    |          3
+ UNK                                    |          3
+ bus                                    |          3
+ GARBAGE TR                             |          3
+ Tow truck                              |          2
+ CEMENT TRU                             |          2
+ 4dsd                                   |          2
+ e1                                     |          2
+ CARGO VAN                              |          2
+ fire truck                             |          2
+ Unknown                                |          2
+ tow                                    |          2
+ FORK LIFT                              |          2
+ ems truck                              |          2
+ ambulance                              |          2
+ EMS Bus                                |          2
+ DUMP TRUCK                             |          2
+ Hopper                                 |          2
+ Well Driller                           |          2
+ PICKUP TRU                             |          2
+ Street swe                             |          2
+ AMBULETTE                              |          2
+ COM                                    |          2
+ Sprinter v                             |          2
+ MOT                                    |          2
+ DELIVERY T                             |          2
+ Garbage tr                             |          2
+ Delivery T                             |          2
+ Golf Cart                              |          2
+ FDNY Truck                             |          2
+ MOTOR SCOO                             |          2
+ Suburban                               |          2
+ USPS TRUCK                             |          2
+ RMP                                    |          2
+ a                                      |          2
+ Bulk Agriculture                       |          2
+ firetruck                              |          2
+ ford                                   |          2
+ Flatbed                                |          2
+ SPRINTER V                             |          2
+ DELIVERY                               |          2
+ ACCESS A R                             |          2
+ Fork lift                              |          2
+ Mini Van                               |          2
+ PASSENGER                              |          2
+ Self Insur                             |          2
+ PICK-UP TR                             |          2
+ Van Camper                             |          2
+ Electric M                             |          1
+ utility                                |          1
+ Ford EC2                               |          1
+ us postal                              |          1
+ Thomas                                 |          1
+ HUMVEE                                 |          1
+ Kubota bac                             |          1
+ Ambu                                   |          1
+ commerical                             |          1
+ NYC MTA BU                             |          1
+ Delivery t                             |          1
+ X TRL                                  |          1
+ RIV 2022                               |          1
+ 0000                                   |          1
+ MO-PED                                 |          1
+ Self insur                             |          1
+ 4                                      |          1
+ Collection                             |          1
+ amb                                    |          1
+ Usaa                                   |          1
+ d                                      |          1
+ Box truck                              |          1
+ Pvt Ambula                             |          1
+ FIRE                                   |          1
+ SEDAN                                  |          1
+ Stand Up S                             |          1
+ Postal Box                             |          1
+ Ice Cream                              |          1
+ FDNY LADDE                             |          1
+ C1                                     |          1
+ MTA bus                                |          1
+ FLATBED                                |          1
+ U-HAUL                                 |          1
+ Bulldozer                              |          1
+ CONSTRUCTI                             |          1
+ RAZOR SCOO                             |          1
+ I1                                     |          1
+ Log                                    |          1
+ Track trai                             |          1
+ DELIVERY V                             |          1
+ FLAT RACK                              |          1
+ GEICO                                  |          1
+ FIRE APPAR                             |          1
+ SELF-INSUR                             |          1
+ WORK VAN                               |          1
+ Courier                                |          1
+ SS                                     |          1
+ TRACTOR CR                             |          1
+ Piggy back                             |          1
+ TRANSIT VA                             |          1
+ Access-A-R                             |          1
+ Pick up                                |          1
+ US MAIL #1                             |          1
+ G COM                                  |          1
+ Mail truck                             |          1
+ Skid steer                             |          1
+ USPS VAN                               |          1
+ EMS -BUS                               |          1
+ COMM TRAIL                             |          1
+ Landscapin                             |          1
+ FREIGT VAN                             |          1
+ HOUSE ON W                             |          1
+ Grain                                  |          1
+ VAN BUS                                |          1
+ Truck/bus                              |          1
+ REN                                    |          1
+ Ð¥Ð 06                                 |          1
+ DELIVRY TR                             |          1
+ UNKNOWN                                |          1
+ leu                                    |          1
+ Fuso                                   |          1
+ 10 Paaseng                             |          1
+ MOVING TRU                             |          1
+ Standing S                             |          1
+ mot                                    |          1
+ sanitation                             |          1
+ U-HAUL TRU                             |          1
+ GOVERMENT                              |          1
+ Gas Moped                              |          1
+ Electric m                             |          1
+ Lime Scoot                             |          1
+ MOTORSCOOT                             |          1
+ freightlin                             |          1
+ Pickup Tru                             |          1
+ FDNY Fire                              |          1
+ X AMB                                  |          1
+ ONE WHEEL                              |          1
+ toyot                                  |          1
+ City Bus                               |          1
+ FLATBED TO                             |          1
+ COMM                                   |          1
+ Dump Truck                             |          1
+ Gas Scoote                             |          1
+ Old republic                           |          1
+ ELECTRIC M                             |          1
+ moped scoo                             |          1
+ ECONOLINE                              |          1
+ Tow                                    |          1
+ Motor Home                             |          1
+ NYC TRANSI                             |          1
+ Standing s                             |          1
+ Yellow sch                             |          1
+ Pass                                   |          1
+ Passanger                              |          1
+ Cmix                                   |          1
+ cp                                     |          1
+ MTA                                    |          1
+ trk                                    |          1
+ AMAZON TRU                             |          1
+ Fdny Ems T                             |          1
+ charter bu                             |          1
+ FDNY EMS V                             |          1
+ mcy                                    |          1
+ Honda HRV                              |          1
+ UTIL                                   |          1
+ GLBEN                                  |          1
+ Stand up s                             |          1
+ FREIGHT TR                             |          1
+ TRAC                                   |          1
+ Nissan                                 |          1
+ commercial                             |          1
+ Tk                                     |          1
+ FDNY Ambul                             |          1
+ Firetruck                              |          1
+ Sprinter V                             |          1
+ R/V                                    |          1
+ REP                                    |          1
+ Nova                                   |          1
+ Yellow Cab                             |          1
+ VOLVO                                  |          1
+ Gas dirt b                             |          1
+ US POSTAL                              |          1
+ COT                                    |          1
+ GARBAGE ST                             |          1
+ SWEEPER TR                             |          1
+ SPC                                    |          1
+ SW/SUV                                 |          1
+ scooter                                |          1
+ Excavator                              |          1
+ wagon                                  |          1
+ rv                                     |          1
+ FDNY ambul                             |          1
+ Vanette                                |          1
+ Ford                                   |          1
+ HORSE TRAI                             |          1
+ FDNY INSUR                             |          1
+ trailer                                |          1
+ AMBULANE                               |          1
+ TRUCK CRAN                             |          1
+ KW                                     |          1
+ E-scooter                              |          1
+ Ambulances                             |          1
+ FDNY EMS#1                             |          1
+ MACK TRUCK                             |          1
+ CITY OF NE                             |          1
+ FDNY truck                             |          1
+ Bobcat                                 |          1
+ COURIER                                |          1
+ UNICYCLE                               |          1
+ Dumb Truck                             |          1
+ SKATEBOARD                             |          1
+ School van                             |          1
+ GOVERNMENT                             |          1
+ tk                                     |          1
+ PV HOLDING                             |          1
+ c3                                     |          1
+ NYFD ambul                             |          1
+ USPS                                   |          1
+ Dot                                    |          1
+ fdny firet                             |          1
+ MOBILITY S                             |          1
+ Garbage Tr                             |          1
+ SEMI TRUCK                             |          1
+ RD/S                                   |          1
+ Mercedes                               |          1
+ Mixer                                  |          1
+ MDX                                    |          1
+ Unknown ve                             |          1
+ f1                                     |          1
+ Tralier                                |          1
+ TRANSPORTE                             |          1
+ MTA Bus                                |          1
+ DETACHED T                             |          1
+ TRLR                                   |          1
+ delivery                               |          1
+ LADDER                                 |          1
+ Tlc                                    |          1
+ E scooter                              |          1
+ Bicycle                                |          1
+ food truck                             |          1
+ Detached t                             |          1
+ Car carrie                             |          1
+ FD Ambulan                             |          1
+ EMS bus                                |          1
+ VAGON                                  |          1
+ Livestock Rack                         |          1
+ FDNY EMS v                             |          1
+ FDNY 245 E                             |          1
+ Sanitation                             |          1
+ Postoffice                             |          1
+ Station Wa                             |          1
+ R.M.P.                                 |          1
+ mc                                     |          1
+ SUBN/Van                               |          1
+ FIRE ENGIN                             |          1
+ UTILITY TR                             |          1
+ USPS Mail                              |          1
+ SAVANA                                 |          1
+ FDNY VEHIC                             |          1
+ Pickup                                 |          1
+ FRONT LOAD                             |          1
+ Cargo van                              |          1
+ Forklift                               |          1
+ ALL TERRAI                             |          1
+ PKUP                                   |          1
+ taxi                                   |          1
+ SUBURBAN                               |          1
+ tow truck                              |          1
+ nyc                                    |          1
+ USPS Truck                             |          1
+ GAS MOPED                              |          1
+ UHaul                                  |          1
+ SKID STEER                             |          1
+ Sprinter                               |          1
+ Dump truck                             |          1
+ P/SH                                   |          1
+ Ebike                                  |          1
+ 5                                      |          1
+ tank                                   |          1
+ Dirt Bike                              |          1
+ TRANSPORT                              |          1
+ Bearcat                                |          1
+ van truck                              |          1
+ golf cart                              |          1
+ Econoline                              |          1
+ Rescue Tru                             |          1
+ 4door                                  |          1
+ courier                                |          1
+ forklift                               |          1
+ DUMP                                   |          1
+ MOTORIZEDS                             |          1
+ TRAILER CA                             |          1
+ NYPD Traff                             |          1
+ one wheel                              |          1
+ Road Sweep                             |          1
+ TRACTOR                                |          1
+ LAWN MOWER                             |          1
+ G                                      |          1
+ FLEET                                  |          1
+ EMS                                    |          1
+ PICKUP                                 |          1
+ FREIGHT                                |          1
+ TRUCK/VAN                              |          1
+ Asphalt Pa                             |          1
+ Food Trail                             |          1
+ Dept Tow t                             |          1
+ U-Haul                                 |          1
+ PICK-UP                                |          1
+ ATTECHMENT                             |          1
+(401 rows)
+
+             contributing_factor_vehicle_1             | frecuencia 
+-------------------------------------------------------+------------
+ Unspecified                                           |      22628
+ Driver Inattention/Distraction                        |      22193
+ Failure to Yield Right-of-Way                         |       6280
+ Following Too Closely                                 |       5435
+ Passing or Lane Usage Improper                        |       3731
+ Unsafe Speed                                          |       3442
+ Passing Too Closely                                   |       2974
+ Other Vehicular                                       |       2870
+ Backing Unsafely                                      |       2742
+ Traffic Control Disregarded                           |       2604
+ Turning Improperly                                    |       2147
+ Driver Inexperience                                   |       1996
+ Unsafe Lane Changing                                  |       1797
+ Alcohol Involvement                                   |       1785
+ Pedestrian/Bicyclist/Other Pedestrian Error/Confusion |       1103
+ Reaction to Uninvolved Vehicle                        |        983
+ View Obstructed/Limited                               |        894
+ Aggressive Driving/Road Rage                          |        878
+                                                       |        647
+ Pavement Slippery                                     |        638
+ Oversized Vehicle                                     |        374
+ Fell Asleep                                           |        370
+ Brakes Defective                                      |        313
+ Passenger Distraction                                 |        275
+ Lost Consciousness                                    |        209
+ Obstruction/Debris                                    |        193
+ Outside Car Distraction                               |        193
+ Steering Failure                                      |        181
+ Glare                                                 |        176
+ Tire Failure/Inadequate                               |        168
+ Illnes                                                |        150
+ Driverless/Runaway Vehicle                            |        106
+ Pavement Defective                                    |         99
+ Failure to Keep Right                                 |         94
+ Fatigued/Drowsy                                       |         83
+ Animals Action                                        |         78
+ Does Not Apply                                        |         76
+ Drugs (illegal)                                       |         68
+ Accelerator Defective                                 |         60
+ Lane Marking Improper/Inadequate                      |         55
+ Cell Phone (hand-Held)                                |         49
+ Traffic Control Device Improper/Non-Working           |         29
+ Physical Disability                                   |         29
+ Tinted Windows                                        |         19
+ Tow Hitch Defective                                   |         13
+ Other Lighting Defects                                |         12
+ Prescription Medication                               |         12
+ Headlights Defective                                  |         11
+ Eating or Drinking                                    |         11
+ Vehicle Vandalism                                     |          9
+ Using On Board Navigation Device                      |          7
+ Windshield Inadequate                                 |          7
+ Cell Phone (hands-free)                               |          6
+ Other Electronic Device                               |          5
+ Shoulders Defective/Improper                          |          5
+ Listening/Using Headphones                            |          3
+ Texting                                               |          2
+(57 rows)
+
+ categoria  | variantes 
+------------+-----------
+ FIRE TRUCK |         4
+ TOW TRUCK  |         4
+ FORKLIFT   |         3
+ GARBAGE TR |         3
+ DELIVERY T |         3
+ SPRINTER V |         3
+ GOLF CART  |         3
+ MOPED      |         3
+ FDNY AMBUL |         3
+ MTA BUS    |         3
+ AMBULANCE  |         3
+ COMMERCIAL |         3
+ TRAILER    |         3
+ FDNY TRUCK |         3
+ FIRETRUCK  |         3
+ DUMP TRUCK |         3
+ COURIER    |         3
+ ELECTRIC M |         3
+ SCHOOL BUS |         3
+ BOX TRUCK  |         3
+ SCOOTER    |         3
+ PICK UP    |         2
+ PICKUP     |         2
+ PICK UP TR |         2
+ PICKUP TRU |         2
+ ROAD SWEEP |         2
+ RV         |         2
+ SANITATION |         2
+ SEDAN      |         2
+ SELF INSUR |         2
+ SKID STEER |         2
+ STANDING S |         2
+ STAND UP S |         2
+ SUBURBAN   |         2
+ TAXI       |         2
+ TK         |         2
+ TOW        |         2
+ TRUCK      |         2
+ U-HAUL     |         2
+ UNKNOWN    |         2
+ US POSTAL  |         2
+ USPS TRUCK |         2
+ VAN        |         2
+ AMB        |         2
+ VAN TRUCK  |         2
+ AMBU       |         2
+ BUS        |         2
+ C1         |         2
+ CARGO VAN  |         2
+ DELIVERY   |         2
+ DETACHED T |         2
+ DUMP       |         2
+ ECONOLINE  |         2
+ EMS BUS    |         2
+ E-SCOOTER  |         2
+ FDNY EMS V |         2
+ FDNY FIRE  |         2
+ FLATBED    |         2
+ FLAT RACK  |         2
+ FORD       |         2
+ FORK LIFT  |         2
+ GAS MOPED  |         2
+ MOT        |         2
+ ONE WHEEL  |         2
+ PASSENGER  |         2
+(65 rows)
+
+           atributo            | valores_nulos | valores_vacios | porcentaje_faltante 
+-------------------------------+---------------+----------------+---------------------
+ vehicle_type_code_5           |         90658 |              0 |               99.28
+ contributing_factor_vehicle_5 |         90633 |              0 |               99.25
+ vehicle_type_code_4           |         89262 |              0 |               97.75
+ contributing_factor_vehicle_4 |         89133 |              0 |               97.61
+ vehicle_type_code_3           |         83757 |              0 |               91.72
+ contributing_factor_vehicle_3 |         83175 |              0 |               91.08
+ off_street_name               |         65429 |              0 |               71.65
+ cross_street_name             |         44160 |              0 |               48.36
+ vehicle_type_code2            |         30898 |              0 |               33.84
+ zip_code                      |         26100 |              0 |               28.58
+ borough                       |         26056 |              0 |               28.53
+ on_street_name                |         25888 |              0 |               28.35
+ contributing_factor_vehicle_2 |         21833 |              0 |               23.91
+ latitude                      |          7091 |              0 |                7.77
+ longitude                     |          7091 |              0 |                7.77
+ location                      |          7091 |              0 |                7.77
+ vehicle_type_code1            |          1574 |              0 |                1.72
+ contributing_factor_vehicle_1 |           647 |              0 |                0.71
+ number_of_persons_injured     |             0 |              0 |                0.00
+ number_of_persons_killed      |             0 |              0 |                0.00
+ crash_time                    |             0 |              0 |                0.00
+ crash_date                    |             0 |              0 |                0.00
+ collision_id                  |             0 |              0 |                0.00
+ number_of_cyclist_injured     |             0 |              0 |                0.00
+ number_of_cyclist_killed      |             0 |              0 |                0.00
+ number_of_motorist_injured    |             0 |              0 |                0.00
+ number_of_motorist_killed     |             0 |              0 |                0.00
+ number_of_pedestrians_injured |             0 |              0 |                0.00
+ number_of_pedestrians_killed  |             0 |              0 |                0.00
+(29 rows)
+
+ registros_con_coordenadas | registros_con_location | registros_con_ambos 
+---------------------------+------------------------+---------------------
+                     84226 |                  84226 |               84226
+(1 row)
+
+ atributo | valores_invalidos 
+----------+-------------------
+(0 rows)
+
+ fechas_invalidas | horas_invalidas 
+------------------+-----------------
+                0 |               0
+(1 row)
+
+ identificadores_invalidos 
+---------------------------
+                     91317
+(1 row)
+

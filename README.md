@@ -1286,3 +1286,171 @@ Los resultados completos se encuentran en:
 [Análisis exploratorio](docs/resultados_exploratorios.txt)
 
 [Consultas avanzadas](docs/resultados_consultas.txt)
+## 23. Verificación experimental de reproducibilidad
+
+Para comprobar la reproducibilidad del proyecto se creó
+una segunda instancia independiente de PostgreSQL 16
+mediante Docker.
+
+La base de datos original permaneció disponible durante
+todo el procedimiento.
+
+### 23.1. Configuración del entorno de prueba
+
+| Componente | Sistema original | Sistema de prueba |
+|---|---|---|
+| Contenedor | postgres-choques | postgres-replica |
+| Puerto PostgreSQL | 5432 | 5433 |
+| Puerto FastAPI | 8000 | 8001 |
+| Base de datos | choques_nyc | choques_nyc |
+
+La segunda instancia comenzó sin las tablas del proyecto.
+
+Se utilizó el mismo archivo CSV de la extracción original
+para evitar diferencias derivadas de actualizaciones
+posteriores de la fuente pública.
+
+### 23.2. Reconstrucción mediante SQL
+
+Se ejecutaron los diez scripts SQL en orden numérico,
+utilizando ON_ERROR_STOP para detener el procedimiento
+en caso de encontrar errores.
+
+Durante la primera ejecución se identificó un error
+de sintaxis al final del script 05_limpieza.sql.
+
+El error fue corregido y se verificó nuevamente la
+ejecución del script antes de continuar.
+
+Finalmente, los diez scripts se ejecutaron correctamente.
+
+| Script | Resultado |
+|---|---|
+| 01_staging.sql | Exitoso |
+| 02_carga_inicial.sql | Exitoso |
+| 03_analisis_exploratorio.sql | Exitoso |
+| 04_diagnostico.sql | Exitoso |
+| 05_limpieza.sql | Exitoso |
+| 06_transformacion_vehiculos.sql | Exitoso |
+| 07_esquema_normalizado.sql | Exitoso |
+| 08_carga_normalizada.sql | Exitoso |
+| 09_validacion_normalizacion.sql | Exitoso |
+| 10_consultas_avanzadas.sql | Exitoso |
+
+### 23.3. Comparación de cantidades
+
+| Tabla | Original | Replica |
+|---|---:|---:|
+| distritos | 5 | 5 |
+| ubicaciones | 63072 | 63072 |
+| accidentes | 91317 | 91317 |
+| tipos_vehiculo | 482 | 482 |
+| factores_contribuyentes | 56 | 56 |
+| vehiculos_involucrados | 172165 | 172165 |
+| Total | 327097 | 327097 |
+
+Las seis tablas presentaron exactamente las mismas
+cantidades de registros que la implementación original.
+
+### 23.4. Comparación de resultados analíticos
+
+Los archivos de resultados de las consultas avanzadas
+fueron comparados utilizando el comando diff.
+
+No se encontraron diferencias entre los archivos.
+
+Esto proporciona evidencia de que las consultas
+produjeron los mismos resultados en ambas instancias.
+
+### 23.5. Configuración flexible de la API
+
+La conexión con PostgreSQL puede configurarse mediante
+las siguientes variables de entorno:
+
+| Variable | Valor predeterminado |
+|---|---|
+| POSTGRES_HOST | 127.0.0.1 |
+| POSTGRES_PORT | 5432 |
+| POSTGRES_DB | choques_nyc |
+| POSTGRES_USER | postgres |
+| POSTGRES_PASSWORD | Sin valor predeterminado |
+| API_BASE_URL | http://127.0.0.1:8000 |
+
+POSTGRES_PASSWORD debe definirse en el archivo .env
+o en el entorno de ejecución.
+
+API_BASE_URL permite seleccionar el servidor al que
+se conecta el programa de pruebas automáticas.
+
+Para ejecutar una segunda API conectada a PostgreSQL
+en el puerto 5433 se utilizó:
+
+```bash
+POSTGRES_PORT=5433 uvicorn api.main:app --host 127.0.0.1 --port 8001
+```
+
+Las pruebas automáticas se ejecutaron mediante:
+
+```bash
+API_BASE_URL=http://127.0.0.1:8001 python api/pruebas.py
+```
+
+### 23.6. Pruebas automáticas sobre la replica
+
+| Indicador | Resultado |
+|---|---:|
+| Pruebas exitosas | 46 |
+| Pruebas fallidas | 0 |
+| Total de pruebas | 46 |
+| Tasa de éxito | 100 % |
+
+Se verificaron las operaciones CRUD de las seis tablas,
+la paginación, la conexión con PostgreSQL y el
+cumplimiento de las restricciones evaluadas.
+
+Los registros ficticios utilizados durante las pruebas
+fueron eliminados posteriormente.
+
+### 23.7. Validación final de integridad
+
+Después de las pruebas se ejecutó nuevamente el script
+de validación de la normalización.
+
+| Verificación | Diferencias |
+|---|---:|
+| Accidentes faltantes o modificados | 0 |
+| Accidentes adicionales o modificados | 0 |
+| Vehículos faltantes o modificados | 0 |
+| Vehículos adicionales o modificados | 0 |
+| Ubicaciones con distrito inexistente | 0 |
+| Vehículos con factor inexistente | 0 |
+| Vehículos con tipo inexistente | 0 |
+| Accidentes sin ubicación | 0 |
+| Vehículos sin accidente | 0 |
+
+Los resultados muestran que las operaciones de prueba
+no alteraron los atributos originales comparados.
+
+### 23.8. Evidencias
+
+- [Conteo final de registros](docs/replicabilidad/conteo_final.txt)
+- [Validación de la normalización](docs/replicabilidad/09_validacion_normalizacion.txt)
+- [Consultas avanzadas reproducidas](docs/replicabilidad/10_consultas_avanzadas.txt)
+- [Pruebas automáticas de la API](docs/replicabilidad/resultados_api.txt)
+- [Validación posterior a las pruebas](docs/replicabilidad/validacion_final.txt)
+
+### 23.9. Alcance de la verificación
+
+La prueba demuestra que los scripts SQL permiten
+reconstruir el sistema en una instancia independiente
+de PostgreSQL utilizando el mismo conjunto de datos.
+
+También demuestra que la API puede conectarse a la
+instancia reconstruida y superar las 46 pruebas
+automáticas implementadas.
+
+La prueba se realizó dentro del mismo GitHub Codespace,
+utilizando el archivo CSV y el entorno de Python existentes.
+
+Por tanto, no constituye una verificación integral
+desde un repositorio recién clonado en otra computadora.

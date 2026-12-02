@@ -1,0 +1,79 @@
+BEGIN
+DROP TABLE
+NOTICE:  table "vehiculos_limpios" does not exist, skipping
+SELECT 172165
+ALTER TABLE
+COMMIT
+ total_vehiculos_registrados 
+-----------------------------
+                      172165
+(1 row)
+
+ accidentes_con_vehiculos 
+--------------------------
+                    90795
+(1 row)
+
+ tipos_distintos 
+-----------------
+             482
+(1 row)
+
+ factores_distintos 
+--------------------
+                 56
+(1 row)
+
+ posicion | registros 
+----------+-----------
+        1 |     90795
+        2 |     70294
+        3 |      8193
+        4 |      2194
+        5 |       689
+(5 rows)
+
+ sin_tipo | sin_factor | ambos_nulos 
+----------+------------+-------------
+    11729 |       1001 |           0
+(1 row)
+
+ vehiculos_registrados | total_accidentes 
+-----------------------+------------------
+                     0 |              522
+                     1 |            20501
+                     2 |            62101
+                     3 |             5999
+                     4 |             1505
+                     5 |              689
+(6 rows)
+
+           collision_id           | posicion |            tipo_vehiculo            |      factor_contribuyente      
+----------------------------------+----------+-------------------------------------+--------------------------------
+ 0001ac4d9de42ec118e73c0358c0487b |        1 | STATION WAGON/SPORT UTILITY VEHICLE | DRIVER INATTENTION/DISTRACTION
+ 0001bc1cfcb0fd3ba2f7896bcc856ebe |        1 | MOTORCYCLE                          | OTHER VEHICULAR
+ 0001bc1cfcb0fd3ba2f7896bcc856ebe |        2 | STATION WAGON/SPORT UTILITY VEHICLE | FOLLOWING TOO CLOSELY
+ 0001c46307549a4296c79b232356f97d |        1 | SEDAN                               | BACKING UNSAFELY
+ 0001c46307549a4296c79b232356f97d |        2 | BUS                                 | UNSPECIFIED
+ 0001fcd9faa203f3b9fcfab8ded38759 |        1 | SEDAN                               | PASSING OR LANE USAGE IMPROPER
+ 0001fcd9faa203f3b9fcfab8ded38759 |        2 |                                     | UNSPECIFIED
+ 0002ba6c643e1f9f9e4f0802468e1c7c |        1 | STATION WAGON/SPORT UTILITY VEHICLE | UNSAFE LANE CHANGING
+ 0002ba6c643e1f9f9e4f0802468e1c7c |        2 | TAXI                                | UNSPECIFIED
+ 00036968761cee3de68fac5c41fc2fc2 |        1 | SEDAN                               | UNSPECIFIED
+ 00036968761cee3de68fac5c41fc2fc2 |        2 | STATION WAGON/SPORT UTILITY VEHICLE | UNSPECIFIED
+ 000377ec54d000f008db561c956f136f |        1 | SEDAN                               | PASSING OR LANE USAGE IMPROPER
+ 000377ec54d000f008db561c956f136f |        2 | PICK-UP TRUCK                       | UNSPECIFIED
+ 000420ab5d9a038560897ae8fdab0eec |        1 | SEDAN                               | BRAKES DEFECTIVE
+ 000420ab5d9a038560897ae8fdab0eec |        2 | SEDAN                               | UNSPECIFIED
+ 000420ab5d9a038560897ae8fdab0eec |        3 | SEDAN                               | UNSPECIFIED
+ 00047d0c264870a05a3cafd4b1c62193 |        1 | STATION WAGON/SPORT UTILITY VEHICLE | DRIVER INATTENTION/DISTRACTION
+ 00047d0c264870a05a3cafd4b1c62193 |        2 | STATION WAGON/SPORT UTILITY VEHICLE | UNSPECIFIED
+ 00061a0e605ebbb68cdce47805b94e60 |        1 | STATION WAGON/SPORT UTILITY VEHICLE | DRIVER INATTENTION/DISTRACTION
+ 00061a0e605ebbb68cdce47805b94e60 |        2 | SEDAN                               | UNSPECIFIED
+(20 rows)
+
+ registros_huerfanos 
+---------------------
+                   0
+(1 row)
+

@@ -281,4 +281,3 @@ FROM information_schema.columns
 WHERE table_schema = 'staging'
   AND table_name = 'choques_limpios'
 ORDER BY ordinal_position;
-ty

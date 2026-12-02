@@ -1,0 +1,50 @@
+CREATE VIEW
+CREATE VIEW
+ accidentes_faltantes_o_modificados | accidentes_adicionales_o_modificados 
+------------------------------------+--------------------------------------
+                                  0 |                                    0
+(1 row)
+
+ vehiculos_faltantes_o_modificados | vehiculos_adicionales_o_modificados 
+-----------------------------------+-------------------------------------
+                                 0 |                                   0
+(1 row)
+
+             verificacion             | inconsistencias 
+--------------------------------------+-----------------
+ Ubicaciones con distrito inexistente |               0
+ Accidentes sin ubicacion             |               0
+ Vehiculos con factor inexistente     |               0
+ Vehiculos con tipo inexistente       |               0
+ Vehiculos sin accidente              |               0
+(5 rows)
+
+ registros_geograficos_originales | combinaciones_geograficas_distintas | repeticiones_eliminadas 
+----------------------------------+-------------------------------------+-------------------------
+                            91317 |                               63072 |                   28245
+(1 row)
+
+ accidentes_sin_vehiculos 
+--------------------------
+                      522
+(1 row)
+
+       table_name        |                         constraint_name                         | constraint_type 
+-------------------------+-----------------------------------------------------------------+-----------------
+ accidentes              | accidentes_ubicacion_id_fkey                                    | FOREIGN KEY
+ accidentes              | accidentes_pkey                                                 | PRIMARY KEY
+ distritos               | distritos_pkey                                                  | PRIMARY KEY
+ distritos               | distritos_nombre_key                                            | UNIQUE
+ factores_contribuyentes | factores_contribuyentes_pkey                                    | PRIMARY KEY
+ factores_contribuyentes | factores_contribuyentes_nombre_key                              | UNIQUE
+ tipos_vehiculo          | tipos_vehiculo_pkey                                             | PRIMARY KEY
+ tipos_vehiculo          | tipos_vehiculo_nombre_key                                       | UNIQUE
+ ubicaciones             | ubicaciones_distrito_id_fkey                                    | FOREIGN KEY
+ ubicaciones             | ubicaciones_pkey                                                | PRIMARY KEY
+ ubicaciones             | ubicaciones_distrito_id_codigo_postal_latitud_longitud_call_key | UNIQUE
+ vehiculos_involucrados  | vehiculos_involucrados_factor_id_fkey                           | FOREIGN KEY
+ vehiculos_involucrados  | vehiculos_involucrados_collision_id_fkey                        | FOREIGN KEY
+ vehiculos_involucrados  | vehiculos_involucrados_tipo_id_fkey                             | FOREIGN KEY
+ vehiculos_involucrados  | vehiculos_involucrados_pkey                                     | PRIMARY KEY
+(15 rows)
+

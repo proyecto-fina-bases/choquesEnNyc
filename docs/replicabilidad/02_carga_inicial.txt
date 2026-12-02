@@ -1,0 +1,9 @@
+BEGIN
+TRUNCATE TABLE
+COPY 91317
+COMMIT
+ total_registros 
+-----------------
+           91317
+(1 row)
+

@@ -1,0 +1,10 @@
+          tabla          | registros 
+-------------------------+-----------
+ factores_contribuyentes |        56
+ tipos_vehiculo          |       482
+ distritos               |         5
+ ubicaciones             |     63072
+ accidentes              |     91317
+ vehiculos_involucrados  |    172165
+(6 rows)
+
