@@ -1,0 +1,72 @@
+BEGIN
+DROP TABLE
+SELECT 91317
+COMMIT
+ registros_originales | registros_limpios 
+----------------------+-------------------
+                91317 |             91317
+(1 row)
+
+ total_identificadores | identificadores_unicos | formato_hexadecimal_distinto 
+-----------------------+------------------------+------------------------------
+                 91317 |                  91317 |                            0
+(1 row)
+
+ coordenadas_corregidas 
+------------------------
+                    528
+(1 row)
+
+ coordenadas_cero_restantes 
+----------------------------
+                          0
+(1 row)
+
+ categorias_originales | categorias_limpias 
+-----------------------+--------------------
+                   400 |                312
+(1 row)
+
+ ubicaciones_analizadas | ubicaciones_no_interpretables | ubicaciones_coincidentes 
+------------------------+-------------------------------+--------------------------
+                  84226 |                             0 |                    84226
+(1 row)
+
+ lesionados_inconsistentes | fallecidos_inconsistentes 
+---------------------------+---------------------------
+                      1767 |                        11
+(1 row)
+
+          column_name          |       data_type        
+-------------------------------+------------------------
+ collision_id                  | text
+ crash_date                    | date
+ crash_time                    | time without time zone
+ borough                       | text
+ zip_code                      | text
+ latitude                      | numeric
+ longitude                     | numeric
+ location                      | text
+ on_street_name                | text
+ off_street_name               | text
+ cross_street_name             | text
+ number_of_persons_injured     | integer
+ number_of_persons_killed      | integer
+ number_of_pedestrians_injured | integer
+ number_of_pedestrians_killed  | integer
+ number_of_cyclist_injured     | integer
+ number_of_cyclist_killed      | integer
+ number_of_motorist_injured    | integer
+ number_of_motorist_killed     | integer
+ contributing_factor_vehicle_1 | text
+ contributing_factor_vehicle_2 | text
+ contributing_factor_vehicle_3 | text
+ contributing_factor_vehicle_4 | text
+ contributing_factor_vehicle_5 | text
+ vehicle_type_code1            | text
+ vehicle_type_code2            | text
+ vehicle_type_code_3           | text
+ vehicle_type_code_4           | text
+ vehicle_type_code_5           | text
+(29 rows)
+

@@ -1,0 +1,53 @@
+BEGIN
+INSERT 0 5
+INSERT 0 482
+INSERT 0 56
+INSERT 0 63072
+INSERT 0 91317
+INSERT 0 172165
+DO
+COMMIT
+          tabla          | registros 
+-------------------------+-----------
+ distritos               |         5
+ factores_contribuyentes |        56
+ tipos_vehiculo          |       482
+ ubicaciones             |     63072
+ accidentes              |     91317
+ vehiculos_involucrados  |    172165
+(6 rows)
+
+ accidentes_staging | accidentes_normalizados 
+--------------------+-------------------------
+              91317 |                   91317
+(1 row)
+
+ vehiculos_staging | vehiculos_normalizados 
+-------------------+------------------------
+            172165 |                 172165
+(1 row)
+
+ total_lesionados | total_fallecidos | peatones_lesionados | ciclistas_lesionados | automovilistas_lesionados 
+------------------+------------------+---------------------+----------------------+---------------------------
+            54030 |              268 |                9616 |                 5149 |                     37429
+(1 row)
+
+           collision_id           |   fecha    |   hora   |   distrito    | posicion |            tipo_vehiculo            |      factor_contribuyente      
+----------------------------------+------------+----------+---------------+----------+-------------------------------------+--------------------------------
+ 0001ac4d9de42ec118e73c0358c0487b | 2024-04-27 | 22:07:00 | MANHATTAN     |        1 | STATION WAGON/SPORT UTILITY VEHICLE | DRIVER INATTENTION/DISTRACTION
+ 0001bc1cfcb0fd3ba2f7896bcc856ebe | 2024-08-23 | 23:23:00 |               |        1 | MOTORCYCLE                          | OTHER VEHICULAR
+ 0001bc1cfcb0fd3ba2f7896bcc856ebe | 2024-08-23 | 23:23:00 |               |        2 | STATION WAGON/SPORT UTILITY VEHICLE | FOLLOWING TOO CLOSELY
+ 0001c46307549a4296c79b232356f97d | 2024-05-09 | 12:30:00 | BROOKLYN      |        1 | SEDAN                               | BACKING UNSAFELY
+ 0001c46307549a4296c79b232356f97d | 2024-05-09 | 12:30:00 | BROOKLYN      |        2 | BUS                                 | UNSPECIFIED
+ 0001fcd9faa203f3b9fcfab8ded38759 | 2024-08-10 | 10:49:00 | QUEENS        |        1 | SEDAN                               | PASSING OR LANE USAGE IMPROPER
+ 0001fcd9faa203f3b9fcfab8ded38759 | 2024-08-10 | 10:49:00 | QUEENS        |        2 |                                     | UNSPECIFIED
+ 0002ba6c643e1f9f9e4f0802468e1c7c | 2024-08-20 | 20:00:00 |               |        1 | STATION WAGON/SPORT UTILITY VEHICLE | UNSAFE LANE CHANGING
+ 0002ba6c643e1f9f9e4f0802468e1c7c | 2024-08-20 | 20:00:00 |               |        2 | TAXI                                | UNSPECIFIED
+ 00036968761cee3de68fac5c41fc2fc2 | 2024-12-16 | 13:40:00 | BROOKLYN      |        1 | SEDAN                               | UNSPECIFIED
+ 00036968761cee3de68fac5c41fc2fc2 | 2024-12-16 | 13:40:00 | BROOKLYN      |        2 | STATION WAGON/SPORT UTILITY VEHICLE | UNSPECIFIED
+ 000377ec54d000f008db561c956f136f | 2024-01-03 | 22:30:00 |               |        1 | SEDAN                               | PASSING OR LANE USAGE IMPROPER
+ 000377ec54d000f008db561c956f136f | 2024-01-03 | 22:30:00 |               |        2 | PICK-UP TRUCK                       | UNSPECIFIED
+ 000420ab5d9a038560897ae8fdab0eec | 2024-05-27 | 17:58:00 | STATEN ISLAND |        1 | SEDAN                               | BRAKES DEFECTIVE
+ 000420ab5d9a038560897ae8fdab0eec | 2024-05-27 | 17:58:00 | STATEN ISLAND |        2 | SEDAN                               | UNSPECIFIED
+(15 rows)
+
